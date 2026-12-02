@@ -19,7 +19,15 @@ faostat_to_iso3 <- setNames(country_list$iso3, country_list$FAOST_CODE)
 iso3_to_name <- setNames(country_list$Country, country_list$iso3)
 
 # Load trade data
-trade_data_all_years <- read.csv("inputs/Trade_DetailedTradeMatrix_E_All_Data_(Normalized).csv")
+trade_data_all_years <- read.csv((function(legacy) local({
+    root <- Sys.getenv("FAOSTAT_DATA_DIR", unset = "")
+    if (!nzchar(root)) return(legacy)
+    p <- file.path(path.expand(root), "raw",
+                   Sys.getenv("FAOSTAT_SNAPSHOT", unset = "2026-11-19"),
+                   basename(legacy))
+    if (!file.exists(p)) stop("Configured FAOSTAT snapshot file missing: ", p)
+    p
+}))("inputs/Trade_DetailedTradeMatrix_E_All_Data_(Normalized).csv"))
 
 # Read the extraction rate data
 extraction_rates <- read_excel("ancillary/FoodCommodity_ForCarole_v5.xlsx", sheet = "withData") %>%
