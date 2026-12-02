@@ -37,7 +37,15 @@ year_groups <- list(c(2000, 2001), c(2002, 2003), c(2004, 2005),
                     c(2018, 2019), c(2020, 2021))
 
 # Load trade data
-trade_data_all_years <- read.csv("inputs/Trade_DetailedTradeMatrix_E_All_Data_(Normalized).csv")
+trade_data_all_years <- read.csv((function(legacy) local({
+    root <- Sys.getenv("FAOSTAT_DATA_DIR", unset = "")
+    if (!nzchar(root)) return(legacy)
+    p <- file.path(path.expand(root), "raw",
+                   Sys.getenv("FAOSTAT_SNAPSHOT", unset = "2026-11-19"),
+                   basename(legacy))
+    if (!file.exists(p)) stop("Configured FAOSTAT snapshot file missing: ", p)
+    p
+}))("inputs/Trade_DetailedTradeMatrix_E_All_Data_(Normalized).csv"))
 
 # Function to process data for a single commodity
 process_commodity <- function(baseCommodityName) {
