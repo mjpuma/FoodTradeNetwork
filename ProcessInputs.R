@@ -61,7 +61,15 @@ commodities_reserves<-read.csv(paste0("ancillary/", nameinput, "cropcommodity_re
 # PART 1: Trade (Detailed trade matrix pre-downloaded trade from FAOSTAT)  --------------
 
 # Step 1: Download detailed trade matrix from FAO  ====1
-trade_dat <- read.csv("inputs/Trade_DetailedTradeMatrix_E_All_Data_(Normalized).csv", stringsAsFactors = FALSE)
+trade_dat <- read.csv((function(legacy) local({
+    root <- Sys.getenv("FAOSTAT_DATA_DIR", unset = "")
+    if (!nzchar(root)) return(legacy)
+    p <- file.path(path.expand(root), "raw",
+                   Sys.getenv("FAOSTAT_SNAPSHOT", unset = "2026-11-19"),
+                   basename(legacy))
+    if (!file.exists(p)) stop("Configured FAOSTAT snapshot file missing: ", p)
+    p
+}))("inputs/Trade_DetailedTradeMatrix_E_All_Data_(Normalized).csv"), stringsAsFactors = FALSE)
 # Killian
 #trade_dat <- read.csv("inputs/trade_matrix_normalized.csv",
 #                      stringsAsFactors = FALSE)
@@ -118,7 +126,15 @@ write.csv(Tkbyc, paste0("inputs_processed/", nameinput, "E0.csv"))
 ## QC: production-crops domain, 5510: production in tonnes
 
 # Step 1: Download and import production data from FAOSTAT ==== 
-prod_dat<-read.csv("inputs/Production_Crops_Livestock_E_All_Data_(Normalized).csv")
+prod_dat<-read.csv((function(legacy) local({
+    root <- Sys.getenv("FAOSTAT_DATA_DIR", unset = "")
+    if (!nzchar(root)) return(legacy)
+    p <- file.path(path.expand(root), "raw",
+                   Sys.getenv("FAOSTAT_SNAPSHOT", unset = "2026-11-19"),
+                   basename(legacy))
+    if (!file.exists(p)) stop("Configured FAOSTAT snapshot file missing: ", p)
+    p
+}))("inputs/Production_Crops_Livestock_E_All_Data_(Normalized).csv"))
 #prod_dat<-read.csv("inputs/production_normalized.csv")
 
 # Step 2: Format imported data ====
