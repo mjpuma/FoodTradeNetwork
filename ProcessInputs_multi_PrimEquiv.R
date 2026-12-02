@@ -171,7 +171,15 @@ setwd('/Users/mjp38/GitHub/FoodTradeNetwork/')  # Adjust this path as needed
 # Set file paths
 extraction_rates_file <- "ancillary/FoodCommodity_ForCarole_v5.xlsx"
 country_list_file <- "ancillary/country_list195_2012to2016.csv"
-trade_data_file <- "inputs/Trade_DetailedTradeMatrix_E_All_Data_(Normalized).csv"
+trade_data_file <- (function(legacy) local({
+    root <- Sys.getenv("FAOSTAT_DATA_DIR", unset = "")
+    if (!nzchar(root)) return(legacy)
+    p <- file.path(path.expand(root), "raw",
+                   Sys.getenv("FAOSTAT_SNAPSHOT", unset = "2026-11-19"),
+                   basename(legacy))
+    if (!file.exists(p)) stop("Configured FAOSTAT snapshot file missing: ", p)
+    p
+}))("inputs/Trade_DetailedTradeMatrix_E_All_Data_(Normalized).csv")
 
 # Loop over commodities
 for (commodity_name in names(commodities_info)) {
