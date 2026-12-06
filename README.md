@@ -373,3 +373,14 @@ For questions about methodology, data sources, or applications, please refer to 
 **Last Updated**: December 2024  
 **Version**: 2.0  
 **Compatibility**: R 4.0+, requires ~10GB disk space
+
+## FoodNutritionDB energy reporting
+
+The [FoodNutritionDB reporter](https://github.com/mjpuma/FoodNutritionDB/blob/fe397b5b00f0402e2688efc5798130115d51447d/docs/model-energy-reporting.md#virtual-water-trade-foodtradenetwork) adds illustrative kcal equivalents as a separate report. From this repository, with FoodNutritionDB checked out alongside it:
+
+```sh
+python ../FoodNutritionDB/scripts/report_model_energy.py virtualwater \
+  outputs/debug_single_flow_early.csv trade_energy.csv
+```
+
+The reporter uses original shipment tonnes and counts each flow once across water categories. It does not convert virtual-water volumes, primary-equivalent mass, or the legacy kcal matrices.
