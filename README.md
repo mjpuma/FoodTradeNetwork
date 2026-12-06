@@ -384,3 +384,5 @@ python ../FoodNutritionDB/scripts/report_model_energy.py virtualwater \
 ```
 
 The reporter uses original shipment tonnes and counts each flow once across water categories. It does not convert virtual-water volumes, primary-equivalent mass, or the legacy kcal matrices.
+
+See [Research Model Connections](https://mjpuma.github.io/model-connections.html) for the cross-project map.
